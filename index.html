@@ -4,9 +4,9 @@
 <title>Pitutur — Cermin Diri</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Javanese&display=swap">
 <style>
-:root{--bg:#120d1a;--fg:#eadfc8;--mu:#a89a82;--card:rgba(32,22,44,.86);--ac:#d8b25a;--bd:#6a5232;--glow:rgba(216,178,90,.22);--ink:#1a1208;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eddfbf;--fg:#2e2112;--mu:#6b5a3e;--card:rgba(251,243,224,.9);--ac:#8a5a14;--bd:#b99a5c;--glow:rgba(138,90,20,.2);--ink:#fbf3e0;color-scheme:light}}
-:root[data-theme="light"]{--bg:#eddfbf;--fg:#2e2112;--mu:#6b5a3e;--card:rgba(251,243,224,.9);--ac:#8a5a14;--bd:#b99a5c;--glow:rgba(138,90,20,.2);--ink:#fbf3e0;color-scheme:light}
+:root{--bg:#120d1a;--fg:#eadfc8;--mu:#a89a82;--card:rgba(32,22,44,.86);--ac:#d8b25a;--bd:#6a5232;--glow:rgba(216,178,90,.22);--ink:#1a1208;--er:#f0937a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eddfbf;--fg:#2e2112;--mu:#6b5a3e;--card:rgba(251,243,224,.9);--ac:#8a5a14;--bd:#b99a5c;--glow:rgba(138,90,20,.2);--ink:#fbf3e0;--er:#a8321a;color-scheme:light}}
+:root[data-theme="light"]{--bg:#eddfbf;--fg:#2e2112;--mu:#6b5a3e;--card:rgba(251,243,224,.9);--ac:#8a5a14;--bd:#b99a5c;--glow:rgba(138,90,20,.2);--ink:#fbf3e0;--er:#a8321a;color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--fg);font:19px/1.6 "Cormorant Garamond",Georgia,"Times New Roman",serif;background-color:var(--bg);background-image:radial-gradient(ellipse at 50% -5%,var(--glow),transparent 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23c9a24c' stroke-opacity='.13'%3E%3Cellipse cx='30' cy='15' rx='7' ry='15'/%3E%3Cellipse cx='30' cy='45' rx='7' ry='15'/%3E%3Cellipse cx='15' cy='30' rx='15' ry='7'/%3E%3Cellipse cx='45' cy='30' rx='15' ry='7'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
@@ -24,14 +24,50 @@ h2{font:600 18px/1.3 Cinzel,Georgia,serif;letter-spacing:.06em;margin:4px 0 8px;
 .orn:before,.orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
 .card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:20px 16px 14px;margin:24px 0;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--bd),0 10px 30px rgba(0,0,0,.28);backdrop-filter:blur(2px)}
 .card:before{content:"✦";position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:0 10px;color:var(--ac);background:var(--bg);font-size:15px;line-height:22px}
-label{display:block;font-size:16px;color:var(--mu);margin:14px 0 4px}
-input[type=text],input:not([type]),input[type=date],input[type=file]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:4px;background:rgba(0,0,0,.18);color:var(--fg);font:inherit}
-input[type=checkbox]{accent-color:var(--ac)}
-button{width:100%;margin-top:18px;padding:14px;border:1px solid var(--ac);border-radius:4px;background:linear-gradient(180deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000));color:var(--ink);font:700 15px Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 0 18px var(--glow)}
-button:disabled{opacity:.6}
-.pv{max-width:100%;max-height:150px;border-radius:4px;border:1px solid var(--bd);margin-top:8px;display:none}
+label,.lbl{display:block;font-size:16px;color:var(--mu);margin:0 0 5px}
+.fld{margin-top:16px}.fld:first-child{margin-top:0}
+.lbl em{font-size:14px;opacity:.8;margin-left:6px}
+input[type=text],input:not([type]),input[type=date]{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--bd);border-radius:4px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font:inherit;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:var(--mu);opacity:.65}
+input:hover:not(:disabled){border-color:var(--ac)}
+input:focus-visible,.drop:focus-within,#go:focus-visible,summary:focus-visible,.lnk:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input[type=text]:focus,input:not([type]):focus,input[type=date]:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
+input[aria-invalid=true]{border-color:var(--er)}
+.err{color:var(--er);font-size:15px;margin:5px 0 0;min-height:0}.err:empty{display:none}
+.chk{display:flex;align-items:flex-start;gap:10px;margin-top:16px;cursor:pointer;min-height:44px;padding:4px 0}
+.chk input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--ac)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.drop{display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 12px;margin:0;border:1px dashed var(--bd);border-radius:4px;background:color-mix(in srgb,var(--fg) 5%,transparent);cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.has{border-color:var(--ac);background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.drop .ic{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;color:var(--ac);overflow:hidden}
+.drop .ic svg{width:24px;height:24px}
+.drop .pv{display:none;width:100%;height:100%;object-fit:cover}
+.drop.has .pv{display:block}.drop.has .ic svg{display:none}.drop.has .ic{border-color:var(--ac)}
+.drop .dt{display:flex;flex-direction:column;line-height:1.3}
+.drop .dt b{font:600 16px "Cormorant Garamond",Georgia,serif;color:var(--fg)}
+.drop .dt small{font-size:15px;color:var(--mu)}
+.lnk{margin:6px 0 0;padding:6px 2px;min-height:32px;background:none;border:0;color:var(--ac);font:500 15px "Cormorant Garamond",Georgia,serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnk[hidden]{display:none}
+#go{width:100%;min-height:50px;margin-top:22px;padding:14px;border:1px solid var(--ac);border-radius:4px;background:linear-gradient(180deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000));color:var(--ink);font:700 15px Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 0 18px var(--glow);cursor:pointer;transition:filter .2s,box-shadow .2s,transform .12s}
+#go:hover:not(:disabled){filter:brightness(1.1);box-shadow:0 0 28px var(--glow)}
+#go:active:not(:disabled){transform:translateY(1px) scale(.995)}
+#go:disabled{opacity:.7;cursor:progress}
+#go.busy:after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+.hero{text-align:center;padding-top:26px}
+.hero h2.big{font:700 clamp(26px,8vw,38px)/1.15 Cinzel,Georgia,serif;letter-spacing:.06em;margin:8px 0 4px;text-shadow:0 0 20px var(--glow)}
+.hero p{text-align:left}
+.radar{display:block;width:100%;max-width:340px;margin:8px auto 4px;overflow:visible}
+.radar .g{fill:none;stroke:var(--bd);stroke-width:.8}
+.radar .shape{fill:var(--glow);stroke:var(--ac);stroke-width:1.6;stroke-linejoin:round;transform-origin:100px 100px;animation:grow 1s .25s cubic-bezier(.2,.7,.2,1) both}
+.radar text{fill:var(--fg);font:500 9px Cinzel,Georgia,serif;letter-spacing:.04em}
+.radar text.pc{fill:var(--mu);font:500 8px "Cormorant Garamond",Georgia,serif}
+.radar .dom{font-weight:700}
+.rv{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes grow{from{opacity:0;transform:scale(.05)}}
+@media(prefers-reduced-motion:reduce){.rv,.radar .shape,#go.busy:after{animation:none}}
 .bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:16px}
-.bar span{white-space:nowrap;font-size:14px}.card summary{cursor:pointer;font-size:14px}.card details p,.card>p{margin:8px 0}.bar b{width:62px;font:500 13px Cinzel,Georgia,serif;letter-spacing:.05em}.bar i{flex:1;height:8px;background:rgba(128,110,80,.28);border-radius:2px;overflow:hidden}
+.bar span{white-space:nowrap;font-size:14px;min-width:112px;text-align:right}.card summary{cursor:pointer;font-size:14px}.card details p,.card>p{margin:8px 0}.bar b{width:62px;font:500 13px Cinzel,Georgia,serif;letter-spacing:.05em}.bar i{flex:1;height:8px;background:rgba(128,110,80,.28);border-radius:2px;overflow:hidden}
 .bar u{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 55%,#000),var(--ac))}
 .tag{font:500 11px Cinzel,Georgia,serif;color:var(--ac);text-transform:uppercase;letter-spacing:.18em}
 .small{font-size:15px;color:var(--mu)}
@@ -45,12 +81,16 @@ details{margin-top:8px}summary{color:var(--ac);font:500 13px Cinzel,Georgia,seri
 <div class="orn">✦ ✧ ✦</div>
 </header>
 <div class="card">
-<label>Nama lengkap</label><input id="nm" placeholder="mis. Siti Rahayu">
-<label>Tanggal lahir</label><input id="dob" type="date">
-<label><input type="checkbox" id="mg" style="width:auto;margin-right:8px">Lahir setelah magrib (sekitar pukul 18.00 ke atas)</label>
-<label>Foto wajah (opsional, menghadap depan, cahaya jelas)</label><input id="ff" type="file" accept="image/*"><img class="pv" id="fp" alt="">
-<label>Foto telapak tangan (opsional, garis terlihat jelas)</label><input id="pf" type="file" accept="image/*"><img class="pv" id="pp" alt="">
-<button id="go">Baca diri saya</button>
+<div class="fld"><label for="nm">Nama lengkap</label><input id="nm" autocomplete="name" placeholder="mis. Siti Rahayu" aria-describedby="e-nm"><p class="err" id="e-nm" role="alert"></p></div>
+<div class="fld"><label for="dob">Tanggal lahir</label><input id="dob" type="date" aria-describedby="e-dob"><p class="err" id="e-dob" role="alert"></p></div>
+<label class="chk" for="mg"><input type="checkbox" id="mg"><span>Lahir setelah magrib (sekitar pukul 18.00 ke atas)</span></label>
+<div class="fld"><span class="lbl">Foto wajah <em>opsional</em></span>
+<label class="drop" for="ff" id="dz-ff"><input id="ff" type="file" accept="image/*" class="sr"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="11" rx="5.5" ry="7"/><path d="M9.5 10.2h.01M14.5 10.2h.01M9.8 14.3c1.4 1 3 1 4.4 0"/></svg><img class="pv" id="fp" alt="Pratinjau foto wajah"></span><span class="dt"><b id="t-ff">Pilih foto wajah</b><small>Menghadap depan, cahaya jelas</small></span></label>
+<button type="button" class="lnk" id="cl-ff" hidden>Hapus foto wajah</button></div>
+<div class="fld"><span class="lbl">Foto telapak tangan <em>opsional</em></span>
+<label class="drop" for="pf" id="dz-pf"><input id="pf" type="file" accept="image/*" class="sr"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6.5a1.2 1.2 0 0 1 2.4 0V12M10.4 11V4.8a1.2 1.2 0 0 1 2.4 0V11M12.8 11V5.6a1.2 1.2 0 0 1 2.4 0V12M15.2 12V8.2a1.2 1.2 0 0 1 2.4 0V14c0 4-2.4 7-6 7-2.6 0-4-1.4-5.4-3.6L4 13.8a1.3 1.3 0 0 1 2.1-1.5L8 14.5"/></svg><img class="pv" id="pp" alt="Pratinjau foto telapak tangan"></span><span class="dt"><b id="t-pf">Pilih foto telapak tangan</b><small>Garis tangan terlihat jelas</small></span></label>
+<button type="button" class="lnk" id="cl-pf" hidden>Hapus foto telapak tangan</button></div>
+<button id="go" type="button">Baca diri saya</button>
 <p class="small" id="note">Foto hanya dikirim ke Claude untuk dibaca bila kamu menyetujui izinnya, dan tidak disimpan oleh halaman ini.</p>
 </div>
 <div id="out"></div>
@@ -92,10 +132,25 @@ function sunLon(j){const T=(j-2451545)/36525,L0=280.46646+36000.76983*T,M=(357.5
 const WK=["Sinta","Landep","Wukir","Kurantil","Tolu","Gumbreg","Warigalit","Warigagung","Julungwangi","Sungsang","Galungan","Kuningan","Langkir","Mandhasiya","Julungpujud","Pahang","Kuruwelut","Marakeh","Tambir","Medhangkungan","Maktal","Wuye","Manahil","Prangbakat","Bala","Wugu","Wayang","Kulawu","Dhukut","Watugunung"];
 const DMD=["pohon raksasa yang tegak, pelindung dan pemimpin","tanaman rambat yang lentur, luwes dan gigih","matahari yang terang, hangat dan murah hati","lilin atau lentera yang halus, fokus dan penuh perhatian","gunung yang teguh dan dapat dipercaya","ladang subur yang merawat dan menumbuhkan","kapak atau pedang, tegas dan berprinsip","permata yang halus, peka pada keindahan dan mutu","samudra luas, bebas dan berwawasan besar","hujan dan mata air, lembut, intuitif, menyerap"];
 const TZ=[["Imix","Air","buaya dan teratai, tubuh bumi, asal-usul"],["Ik","Logam","angin, napas, daya hidup"],["Akbal","Air","malam, rumah gelap, ruang batin"],["Kan","Kayu","jagung muda, kelimpahan dan kematangan"],["Chicchan","Api","ular langit, daya hidup yang kuat"],["Cimi","Air","kematian dan transformasi"],["Manik","Tanah","rusa, lembut dan peka"],["Lamat","Api","bintang Venus, benih, kematangan"],["Muluc","Air","batu giok, air, persembahan"],["Oc","Tanah","anjing, setia dan penuntun"],["Chuen","Kayu","monyet, pengrajin dan pelindung seni"],["Eb","Tanah","rumput dan hujan, kerja yang menumbuhkan"],["Ben","Kayu","buluh dan jagung muda, penumbuh"],["Ix","Tanah","jaguar, matahari malam, kekuatan bumi"],["Men","Logam","elang, si bijak yang melihat luas"],["Cib","Logam","burung hantu dan lilin, jiwa dan leluhur"],["Caban","Tanah","bumi, pikiran yang bergerak"],["Etznab","Logam","batu api, tajam menuntut kebenaran"],["Cauac","Air","badai hujan yang menyegarkan"],["Ahau","Api","tuan dan matahari, penguasa"]];
+function radar(sc,pct,dom){const R=70,cx=100,cy=100,mx=Math.max(...ORD.map(e=>sc[e]))||1,
+pt=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+R*k*Math.cos(a),cy+R*k*Math.sin(a)]},
+poly=k=>ORD.map((_,i)=>pt(i,k).map(v=>v.toFixed(1)).join(",")).join(" "),
+col={Kayu:"#5fa86a",Api:"#d9643a",Tanah:"#c9a04a",Logam:"#c8ccd4",Air:"#4f8fd6"},
+data=ORD.map((e,i)=>pt(i,.15+.85*sc[e]/mx).map(v=>v.toFixed(1)).join(",")).join(" ");
+let g=[.34,.67,1].map(k=>`<polygon class="g" points="${poly(k)}"/>`).join("")+ORD.map((_,i)=>{const[x,y]=pt(i,1);return`<line class="g" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`}).join("");
+let dots=ORD.map((e,i)=>{const[x,y]=pt(i,.15+.85*sc[e]/mx);return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${col[e]}"/>`}).join("");
+let lb=ORD.map((e,i)=>{const[x,y]=pt(i,1.3),c=Math.cos(-Math.PI/2+i*2*Math.PI/5),an=c>.3?"start":c<-.3?"end":"middle";return`<text x="${x.toFixed(1)}" y="${(y-1).toFixed(1)}" text-anchor="${an}"${e===dom?' class="dom"':""}>${e}</text><text class="pc" x="${x.toFixed(1)}" y="${(y+9).toFixed(1)}" text-anchor="${an}">${pct[e]}%</text>`}).join("");
+return`<svg class="radar" viewBox="-25 -8 250 215" role="img" aria-label="Komposisi lima unsur: ${ORD.map(e=>e+" "+pct[e]+"%").join(", ")}">${g}<g class="shape"><polygon points="${data}"/>${dots}</g>${lb}</svg>`}
 const red=n=>{while(n>9&&![11,22,33].includes(n))n=String(n).split("").reduce((a,b)=>a+ +b,0);return n};
 function cyear(y,m,d){try{const p=new Intl.DateTimeFormat("en-u-ca-chinese",{year:"numeric",timeZone:"UTC"}).formatToParts(new Date(Date.UTC(y,m-1,d,12)));const r=p.find(x=>x.type==="relatedYear");if(r)return[+r.value,true]}catch(e){}return[(m<2||(m==2&&d<4))?y-1:y,false]}
-$("ff").onchange=e=>pv(e,"fp");$("pf").onchange=e=>pv(e,"pp");
-function pv(e,id){const f=e.target.files[0],im=$(id);if(f){im.src=URL.createObjectURL(f);im.style.display="block"}}
+const DZ={ff:["fp","Pilih foto wajah"],pf:["pp","Pilih foto telapak tangan"]};
+function pv(k){const inp=$(k),im=$(DZ[k][0]),f=inp.files[0],dz=$("dz-"+k);
+if(im.src&&im.src.startsWith("blob:"))URL.revokeObjectURL(im.src);
+if(f){im.src=URL.createObjectURL(f);dz.classList.add("has");$("t-"+k).textContent=f.name.length>30?f.name.slice(0,27)+"…":f.name;$("cl-"+k).hidden=false}
+else{im.removeAttribute("src");dz.classList.remove("has");$("t-"+k).textContent=DZ[k][1];$("cl-"+k).hidden=true}}
+["ff","pf"].forEach(k=>{$(k).onchange=()=>pv(k);$("cl-"+k).onclick=()=>{$(k).value="";pv(k);$(k).focus()}});
+const fail=(id,msg)=>{const i=$(id),e=$("e-"+id);e.textContent=msg;if(msg){i.setAttribute("aria-invalid","true")}else i.removeAttribute("aria-invalid")};
+["nm","dob"].forEach(id=>$(id).addEventListener("input",()=>fail(id,"")));
 async function readPhotos(ff,pf){
 if(!ff&&!pf)return{};
 const NA="Pembacaan foto tidak tersedia di tampilan ini, jadi bacaan memakai tanggal dan nama saja.";
@@ -110,9 +165,10 @@ return{data:await sm.json(q,{images:fs,modelTier:"quick"})};
 }catch(e){return{err:(e&&e.code==="not_granted")?"Izin pembacaan foto tidak diberikan, jadi bacaan memakai tanggal dan nama saja.":"Foto belum bisa dibaca saat ini, jadi bacaan memakai tanggal dan nama saja."}}}
 async function analyze(){
 const nm=$("nm").value.trim(),dob=$("dob").value;
-if(!nm||!dob){alert("Isi nama dan tanggal lahir dulu.");return}
-const y0=+dob.slice(0,4);if(!(y0>=1600&&y0<=2200)){alert("Tahun lahir di luar rentang 1600–2200.");return}
-const btn=$("go");btn.disabled=true;btn.textContent="Membaca…";
+fail("nm",nm?"":"Isi nama lengkap dulu.");fail("dob",dob?"":"Pilih tanggal lahir dulu.");
+if(!nm||!dob){$(nm?"dob":"nm").focus();return}
+const y0=+dob.slice(0,4);if(!(y0>=1600&&y0<=2200)){fail("dob","Tahun lahir harus antara 1600 dan 2200.");$("dob").focus();return}
+const btn=$("go");btn.disabled=true;btn.classList.add("busy");btn.textContent="Membaca";
 const ph=await readPhotos($("ff").files[0],$("pf").files[0]);
 const [y,m,d]=dob.split("-").map(Number);
 const t=Date.UTC(y,m-1,d)/864e5,anc=Date.UTC(1945,7,17)/864e5,mg=$("mg").checked,tw=t+(mg?1:0);
@@ -127,7 +183,7 @@ add(PD[pas][0],2,"Pasaran "+pas);add(ed[0],2,"Zodiak Mesir");add(NM[lp][0],2,"Ja
 const D=ph.data||{},fc=D.face&&D.face.ok&&FACE[D.face.shape]?FACE[D.face.shape]:null,pm=D.palm&&D.palm.ok&&PALM[D.palm.shape]?PALM[D.palm.shape]:null;
 if(fc)add(fc[0],1,"Wajah");if(pm)add(pm[0],1,"Telapak");
 const tot=Object.values(sc).reduce((a,b)=>a+b,0),rk=ORD.slice().sort((a,b)=>sc[b]-sc[a]),dom=rk[0],sec=rk[1],low=rk[4];
-const lv=p=>p>=35?"dominan":p>=22?"kuat":p>=12?"seimbang":"tipis",bars=ORD.map(e=>{const p=Math.round(sc[e]/tot*100);return `<div class="bar"><b>${e}</b><i><u style="width:${p*2.2}%"></u></i><span>${p}% · ${lv(p)}</span></div>`}).join("");
+const lv=p=>p>=35?"dominan":p>=22?"kuat":p>=12?"seimbang":"tipis",bars=ORD.map(e=>{const p=Math.round(sc[e]/tot*100);return `<div class="bar"><b>${e}</b><i><u style="width:${p}%"></u></i><span>${p}% · ${lv(p)}</span></div>`}).join("");
 const C=(tg,tt,tx)=>`<div class="card"><div class="tag">${tg}</div><h2>${tt}</h2><div>${tx}</div></div>`;
 const nt=NT[neptu]||"tidak ada rujukan kuat pada sumber yang kami telusuri, jadi dibaca dari hari dan pasaran saja";
 const DS=(t,x,o)=>`<details class="card"${o?" open":""}><summary>${t}</summary><p>${x}</p></details>`;
@@ -135,7 +191,8 @@ const i1=ORD.indexOf(dom),j1=ORD.indexOf(sec),sup=src.filter(x=>x[1]===dom).map(
 const dyn=(i1+1)%5==j1?`${dom} menghidupi ${sec}: kekuatan utamamu menjadi bahan bakar bagi sisi pendamping, sehingga watakmu mengalir searah dan bakat mudah tersalurkan.`:(j1+1)%5==i1?`${sec} menghidupi ${dom}: dukungan terbesarmu datang dari sisi pendamping, jadi merawat sisi ${sec} ikut memperkuat watak utamamu.`:(i1+2)%5==j1?`${dom} mengendalikan ${sec}: ada kecenderungan mengatur sisi pendamping, sehingga muncul tarik-ulur antara dorongan ${dom} dan kebutuhan ${sec}.`:`${sec} mengendalikan ${dom}: sisi ${sec} berfungsi sebagai rem batin, bisa berwujud kehati-hatian yang sehat atau keraguan yang menahan.`;
 const now=new Date(),nl=sunLon(Math.floor(now.getTime()/864e5)+2440588),ny=now.getFullYear(),nby=(now.getMonth()<2&&nl<315)?ny-1:ny,nye=CE[(((nby-4)%10)+10)%10],i2=ORD.indexOf(dmx),j2=ORD.indexOf(nye);
 const yr=i2==j2?"unsurnya sejajar denganmu (Teman): tahun kolaborasi sekaligus persaingan, cocok membangun jaringan dan berbagi beban":(j2+1)%5==i2?"unsurnya menghidupimu (Sumber): tahun dukungan, belajar, dan bantuan, cocok menimba ilmu dan menerima uluran tangan":(i2+1)%5==j2?"kamu menyalurkan energi ke dalamnya (Ekspresi): tahun berkarya, cocok menghasilkan karya, tetapi jaga agar tidak terkuras":(j2+2)%5==i2?"unsurnya menekanmu (Otoritas): tahun tuntutan dan disiplin, cocok membenahi struktur dan melatih kesabaran":"kamu mengendalikan unsurnya (Capaian): tahun peluang dan hasil, cocok mengejar target dengan usaha yang terkelola";
-let h=`<div class="card"><div class="tag">Profil untuk ${esc(nm)}</div><h2>Sang ${AD[dom]} ${AS[sec]}</h2><p>${P[dom]}</p><p class="small">Pendamping: ${sec}, ${EL[sec][1]}. Unsur paling tipis: ${low}.</p>${bars}<p class="small">Konsensus tradisi: ${sup.length} dari ${src.length} penanda mendukung ${dom}${sup.length?` (${sup.join(", ")})`:""}${oth.length?`. Suara lain: ${oth.join(", ")}`:""}.</p></div>`;
+const pct=Object.fromEntries(ORD.map(e=>[e,Math.round(sc[e]/tot*100)]));
+let h=`<div class="card hero rv"><div class="tag">Profil untuk ${esc(nm)}</div><h2 class="big">Sang ${AD[dom]} ${AS[sec]}</h2>${radar(sc,pct,dom)}<p>${P[dom]}</p><p class="small">Pendamping: ${sec}, ${EL[sec][1]}. Unsur paling tipis: ${low}.</p>${bars}<p class="small">Konsensus tradisi: ${sup.length} dari ${src.length} penanda mendukung ${dom}${sup.length?` (${sup.join(", ")})`:""}${oth.length?`. Suara lain: ${oth.join(", ")}`:""}.</p></div>`;
 h+=DS("Potret Diri",`<b>Kekuatan:</b> ${EL[dom][1]}.<br><b>Bayangan:</b> ${EL[dom][2]}.<br><b>Sisi pendamping (${sec}):</b> ${EL[sec][1]}, dengan bayangan: ${EL[sec][2]}.<br><b>Dinamika unsur:</b> ${dyn}<br><b>Sebagai ${STEM[ds]} ${dmx} ${dpol}:</b> kamu menyukai ${DMP[ds][0]}; kurang nyaman dengan ${DMP[ds][1]}; penyeimbang klasiknya ${DMP[ds][2]}.`,1);
 h+=DS("Relasi &amp; Cinta",R[dom],1);
 h+=DS("Karier &amp; Cara Bekerja",K[dom]+` Sisi ${sec} membantumu dengan ${EL[sec][1]}.`);
@@ -155,6 +212,6 @@ else if(ph.err)h+=`<p class="small">${esc(ph.err)}</p>`;
 else if(ph.data)h+=`<p class="small">Foto belum cukup jelas untuk dibaca. Coba cahaya lebih terang dan posisi menghadap depan.</p>`;
 
 h+=`<details class="card"><summary>Sumber &amp; catatan metode</summary><p class="small"><b>Weton &amp; Pawukon:</b> hari dan pasaran dihitung dari jangkar 17 Agustus 1945 (Jumat Legi). Nilai neptu hari dan pasaran serta watak neptu 7–18 mengacu pada ulasan primbon di media (watak per neptu berasal dari satu rangkuman yang mengutip Kitab Primbon Jawa; sumber lain kadang berbeda, misalnya neptu 7). Watak hari dan pasaran mengacu pada Kitab Primbon Jawa Serbaguna (R. Gunasasmita) dan Primbon Pawukon Bayi Lahir. Wuku dihitung dari siklus 210 hari dan diperiksa pada dua tanggal pembanding. Pergantian hari Jawa dimulai saat magrib; sebagian keluarga memakai weton hari berikutnya untuk kelahiran setelah magrib. Kitab rujukan: Primbon Betaljemur Adammakna, Serat Centhini, Primbon Bekti Jamal Adammakna.</p><p class="small"><b>Bazi:</b> pilar hari diperiksa terhadap kalender Tionghoa pada beberapa tanggal; pilar bulan memakai posisi Matahari (batas bulan tiap 30° dari 315°) dan pilar tahun berganti pada Lichun. Citra sepuluh batang mengikuti tradisi Di Tian Sui lewat ulasan modern, termasuk kebutuhan dan hal yang tidak disukai tiap batang. Shio memakai tahun lunar dari kalender peramban.</p><p class="small"><b>Zodiak Mesir:</b> 28 rentang tanggal cocok dengan sumber yang kami periksa. Asal-usul sistem ini diperdebatkan; versi populer yang dipakai kini kemungkinan rekonstruksi modern. <b>Tzolkin:</b> korelasi GMT (JDN 584283 = 4 Ahau), nama hari dan arti dasarnya dari sumber umum; tafsir watak per tanda adalah sintesis kami. <b>Numerologi:</b> metode Pythagoras dengan angka master 11, 22, 33. Tradisi India (Brihat Parashara Hora Shastra, Samudrika Shastra) dan nakshatra belum dihitung. Pemetaan tiap tradisi ke lima unsur, serta seluruh teks interpretasi mendalam (relasi, karier, uang, energi, tema tahun, rencana 30 hari), adalah sintesis tulisan Pitutur berdasarkan watak unsur, bukan kutipan kitab.</p><p class="small">Penelitian tidak menemukan bukti bahwa membaca wajah atau garis tangan meramalkan watak atau nasib; rasa “kena” sering berasal dari efek Barnum, yaitu pernyataan umum yang terasa pribadi. Karena itu foto hanya diberi bobot kecil, dan seluruh hasil patut dipakai sebagai bahan refleksi, bukan diagnosis atau ramalan.</p></details>`;
-const o=$("out");o.innerHTML=h;o.style.display="block";o.scrollIntoView({behavior:"smooth"})}
-$("go").onclick=async()=>{const b=$("go");try{await analyze()}catch(e){const o=$("out");o.style.display="block";o.innerHTML='<div class="card">Maaf, terjadi kesalahan saat membaca. Coba muat ulang halaman.</div>'}finally{b.disabled=false;b.textContent="Baca diri saya"}};
+const o=$("out");o.innerHTML=h;o.style.display="block";o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+$("go").onclick=async()=>{const b=$("go");try{await analyze()}catch(e){const o=$("out");o.style.display="block";o.innerHTML='<div class="card">Maaf, terjadi kesalahan saat membaca. Coba muat ulang halaman.</div>'}finally{b.disabled=false;b.classList.remove("busy");b.textContent="Baca diri saya"}};
 </script></body></html>
