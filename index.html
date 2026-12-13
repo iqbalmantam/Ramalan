@@ -71,6 +71,8 @@ input[aria-invalid=true]{border-color:var(--er)}
 .trd summary b{font:600 19px "Cormorant Garamond",Georgia,serif;color:var(--fg);letter-spacing:0}
 .trd .tx{padding:0 0 14px;font-size:18px}
 @media(prefers-reduced-motion:reduce){.trd summary:after{transition:none}}
+.ghost{width:100%;min-height:48px;margin-top:18px;padding:12px;border:1px solid var(--ac);border-radius:4px;background:transparent;color:var(--ac);font:600 13px Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .12s}
+.ghost:hover{background:var(--glow)}.ghost:active{transform:translateY(1px)}.ghost:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .rv{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes grow{from{opacity:0;transform:scale(.05)}}
@@ -172,6 +174,32 @@ if(fs.length>im.maxCount||fs.some(f=>f.size>im.maxInputBytes||(im.mediaTypes.len
 const q=`Kamu membantu aplikasi refleksi diri berbahasa Indonesia. Gambar yang dilampirkan berurutan: ${ord.join(", lalu ")}. Deskripsikan HANYA ciri bentuk yang tampak (geometri wajah, bentuk telapak, garis tangan). Jangan menebak identitas, usia, etnis, kesehatan, atau emosi. Jika gambar bukan wajah/telapak tangan atau terlalu buram, isi ok:false. Balas HANYA JSON: {"face":${ff?`{"ok":true|false,"shape":"oval|bulat|persegi|panjang|runcing","note":"satu kalimat deskripsi bentuk yang tampak"}`:"null"},"palm":${pf?`{"ok":true|false,"shape":"persegi-jari-pendek|persegi-jari-panjang|panjang-jari-pendek|panjang-jari-panjang","life":"panjang-dalam|tipis-pendek|bercabang|null","heart":"melengkung|lurus|berombak|null","note":"satu kalimat deskripsi garis yang tampak"}`:"null"}}`;
 return{data:await sm.json(q,{images:fs,modelTier:"quick"})};
 }catch(e){return{err:(e&&e.code==="not_granted")?"Izin pembacaan foto tidak diberikan, jadi bacaan memakai tanggal dan nama saja.":"Foto belum bisa dibaca saat ini, jadi bacaan memakai tanggal dan nama saja."}}}
+async function shareCard(nm,title,sc,pct,dom,line,btn){
+const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+try{await Promise.all(['700 80px Cinzel','500 30px Cinzel','500 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"'].map(f=>document.fonts.load(f)))}catch(e){}
+const GOLD="#d8b25a",FG="#eadfc8",MU="#a89a82",col={Kayu:"#5fa86a",Api:"#d9643a",Tanah:"#c9a04a",Logam:"#c8ccd4",Air:"#4f8fd6"};
+let g=x.createRadialGradient(W/2,0,0,W/2,0,W);g.addColorStop(0,"#2c2040");g.addColorStop(.55,"#120d1a");g.addColorStop(1,"#0c0813");x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle=GOLD;x.globalAlpha=.55;x.lineWidth=2;x.strokeRect(36,36,W-72,H-72);x.globalAlpha=.25;x.strokeRect(50,50,W-100,H-100);x.globalAlpha=1;
+x.textAlign="center";x.fillStyle=GOLD;x.font='500 30px Cinzel,Georgia,serif';if("letterSpacing"in x)x.letterSpacing="10px";x.fillText("PITUTUR",W/2,130);
+if("letterSpacing"in x)x.letterSpacing="3px";x.fillStyle=MU;x.font='500 28px Cinzel,Georgia,serif';x.fillText(("PROFIL UNTUK "+nm).toUpperCase().slice(0,34),W/2,190);
+if("letterSpacing"in x)x.letterSpacing="2px";x.fillStyle=GOLD;x.font='700 76px Cinzel,Georgia,serif';
+const words=title.split(" "),lines=[];let cur="";words.forEach(w=>{const t=cur?cur+" "+w:w;if(x.measureText(t).width>W-200&&cur){lines.push(cur);cur=w}else cur=t});lines.push(cur);
+lines.forEach((l,i)=>x.fillText(l,W/2,300+i*92));
+if("letterSpacing"in x)x.letterSpacing="0px";
+const cx=W/2,cy=785,R=240,mx=Math.max(...ORD.map(e=>sc[e]))||1,pt=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+R*k*Math.cos(a),cy+R*k*Math.sin(a)]};
+x.strokeStyle=GOLD;x.lineWidth=1.5;[.34,.67,1].forEach(k=>{x.globalAlpha=.3;x.beginPath();ORD.forEach((_,i)=>{const[a,b]=pt(i,k);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.stroke()});
+ORD.forEach((_,i)=>{const[a,b]=pt(i,1);x.beginPath();x.moveTo(cx,cy);x.lineTo(a,b);x.stroke()});x.globalAlpha=1;
+x.beginPath();ORD.forEach((e,i)=>{const[a,b]=pt(i,.15+.85*sc[e]/mx);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.fillStyle="rgba(216,178,90,.22)";x.fill();x.strokeStyle=GOLD;x.lineWidth=4;x.lineJoin="round";x.stroke();
+ORD.forEach((e,i)=>{const[a,b]=pt(i,.15+.85*sc[e]/mx);x.beginPath();x.arc(a,b,11,0,7);x.fillStyle=col[e];x.fill();x.strokeStyle=GOLD;x.lineWidth=2;x.stroke();
+const[lx,ly]=pt(i,1.24);x.fillStyle=e===dom?GOLD:FG;x.font=(e===dom?'700':'500')+' 32px Cinzel,Georgia,serif';x.fillText(e,lx,ly);x.fillStyle=MU;x.font='500 30px "Cormorant Garamond",Georgia,serif';x.fillText(pct[e]+"%",lx,ly+34)});
+x.fillStyle=FG;x.font='italic 500 40px "Cormorant Garamond",Georgia,serif';const ws=line.split(" "),ls=[];let cl="";ws.forEach(w=>{const t=cl?cl+" "+w:w;if(x.measureText(t).width>W-220&&cl){ls.push(cl);cl=w}else cl=t});ls.push(cl);
+ls.slice(0,4).forEach((l,i)=>x.fillText(l,W/2,1125+i*52));
+x.fillStyle=MU;x.font='500 26px Cinzel,Georgia,serif';if("letterSpacing"in x)x.letterSpacing="3px";x.fillText("IQBALMANTAM.GITHUB.IO/RAMALAN",W/2,H-80);
+const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob)return;
+const f=new File([blob],"pitutur-kartu-profil.png",{type:"image/png"});
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Pitutur — Cermin Diri"});return}}catch(e){if(e&&e.name==="AbortError")return}
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+const t=btn.textContent;btn.textContent="Tersimpan";setTimeout(()=>btn.textContent=t,1800)}
 async function analyze(){
 const nm=$("nm").value.trim(),dob=$("dob").value;
 fail("nm",nm?"":"Isi nama lengkap dulu.");fail("dob",dob?"":"Pilih tanggal lahir dulu.");
@@ -202,7 +230,7 @@ const dyn=(i1+1)%5==j1?`${dom} menghidupi ${sec}: kekuatan utamamu menjadi bahan
 const now=new Date(),nl=sunLon(Math.floor(now.getTime()/864e5)+2440588),ny=now.getFullYear(),nby=(now.getMonth()<2&&nl<315)?ny-1:ny,nye=CE[(((nby-4)%10)+10)%10],i2=ORD.indexOf(dmx),j2=ORD.indexOf(nye);
 const yr=i2==j2?"unsurnya sejajar denganmu (Teman): tahun kolaborasi sekaligus persaingan, cocok membangun jaringan dan berbagi beban":(j2+1)%5==i2?"unsurnya menghidupimu (Sumber): tahun dukungan, belajar, dan bantuan, cocok menimba ilmu dan menerima uluran tangan":(i2+1)%5==j2?"kamu menyalurkan energi ke dalamnya (Ekspresi): tahun berkarya, cocok menghasilkan karya, tetapi jaga agar tidak terkuras":(j2+2)%5==i2?"unsurnya menekanmu (Otoritas): tahun tuntutan dan disiplin, cocok membenahi struktur dan melatih kesabaran":"kamu mengendalikan unsurnya (Capaian): tahun peluang dan hasil, cocok mengejar target dengan usaha yang terkelola";
 const pct=Object.fromEntries(ORD.map(e=>[e,Math.round(sc[e]/tot*100)]));
-let h=`<div class="card hero rv"><div class="tag">Profil untuk ${esc(nm)}</div><h2 class="big">Sang ${AD[dom]} ${AS[sec]}</h2>${radar(sc,pct,dom)}<p>${P[dom]}</p><p class="small">Pendamping: ${sec}, ${EL[sec][1]}. Unsur paling tipis: ${low}.</p>${bars}<p class="small">Konsensus tradisi: ${sup.length} dari ${src.length} penanda mendukung ${dom}${sup.length?` (${sup.join(", ")})`:""}${oth.length?`. Suara lain: ${oth.join(", ")}`:""}.</p></div>`;
+let h=`<div class="card hero rv"><div class="tag">Profil untuk ${esc(nm)}</div><h2 class="big">Sang ${AD[dom]} ${AS[sec]}</h2>${radar(sc,pct,dom)}<p>${P[dom]}</p><p class="small">Pendamping: ${sec}, ${EL[sec][1]}. Unsur paling tipis: ${low}.</p>${bars}<p class="small">Konsensus tradisi: ${sup.length} dari ${src.length} penanda mendukung ${dom}${sup.length?` (${sup.join(", ")})`:""}${oth.length?`. Suara lain: ${oth.join(", ")}`:""}.</p><button type="button" class="ghost" id="shr">Simpan kartu profil</button></div>`;
 h+=DS("Potret Diri",`<b>Kekuatan:</b> ${EL[dom][1]}.<br><b>Bayangan:</b> ${EL[dom][2]}.<br><b>Sisi pendamping (${sec}):</b> ${EL[sec][1]}, dengan bayangan: ${EL[sec][2]}.<br><b>Dinamika unsur:</b> ${dyn}<br><b>Sebagai ${STEM[ds]} ${dmx} ${dpol}:</b> kamu menyukai ${DMP[ds][0]}; kurang nyaman dengan ${DMP[ds][1]}; penyeimbang klasiknya ${DMP[ds][2]}.`,1);
 h+=DS("Relasi &amp; Cinta",R[dom],1);
 h+=DS("Karier &amp; Cara Bekerja",K[dom]+` Sisi ${sec} membantumu dengan ${EL[sec][1]}.`);
@@ -223,6 +251,6 @@ else if(ph.data)h+=`<p class="small">Foto belum cukup jelas untuk dibaca. Coba c
 
 h+=`</div>`;
 h+=`<details class="card"><summary>Sumber &amp; catatan metode</summary><p class="small"><b>Weton &amp; Pawukon:</b> hari dan pasaran dihitung dari jangkar 17 Agustus 1945 (Jumat Legi). Nilai neptu hari dan pasaran serta watak neptu 7–18 mengacu pada ulasan primbon di media (watak per neptu berasal dari satu rangkuman yang mengutip Kitab Primbon Jawa; sumber lain kadang berbeda, misalnya neptu 7). Watak hari dan pasaran mengacu pada Kitab Primbon Jawa Serbaguna (R. Gunasasmita) dan Primbon Pawukon Bayi Lahir. Wuku dihitung dari siklus 210 hari dan diperiksa pada dua tanggal pembanding. Pergantian hari Jawa dimulai saat magrib; sebagian keluarga memakai weton hari berikutnya untuk kelahiran setelah magrib. Kitab rujukan: Primbon Betaljemur Adammakna, Serat Centhini, Primbon Bekti Jamal Adammakna.</p><p class="small"><b>Bazi:</b> pilar hari diperiksa terhadap kalender Tionghoa pada beberapa tanggal; pilar bulan memakai posisi Matahari (batas bulan tiap 30° dari 315°) dan pilar tahun berganti pada Lichun. Citra sepuluh batang mengikuti tradisi Di Tian Sui lewat ulasan modern, termasuk kebutuhan dan hal yang tidak disukai tiap batang. Shio memakai tahun lunar dari kalender peramban.</p><p class="small"><b>Zodiak Mesir:</b> 28 rentang tanggal cocok dengan sumber yang kami periksa. Asal-usul sistem ini diperdebatkan; versi populer yang dipakai kini kemungkinan rekonstruksi modern. <b>Tzolkin:</b> korelasi GMT (JDN 584283 = 4 Ahau), nama hari dan arti dasarnya dari sumber umum; tafsir watak per tanda adalah sintesis kami. <b>Numerologi:</b> metode Pythagoras dengan angka master 11, 22, 33. Tradisi India (Brihat Parashara Hora Shastra, Samudrika Shastra) dan nakshatra belum dihitung. Pemetaan tiap tradisi ke lima unsur, serta seluruh teks interpretasi mendalam (relasi, karier, uang, energi, tema tahun, rencana 30 hari), adalah sintesis tulisan Pitutur berdasarkan watak unsur, bukan kutipan kitab.</p><p class="small">Penelitian tidak menemukan bukti bahwa membaca wajah atau garis tangan meramalkan watak atau nasib; rasa “kena” sering berasal dari efek Barnum, yaitu pernyataan umum yang terasa pribadi. Karena itu foto hanya diberi bobot kecil, dan seluruh hasil patut dipakai sebagai bahan refleksi, bukan diagnosis atau ramalan.</p></details>`;
-const o=$("out");o.innerHTML=h;o.style.display="block";o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+const o=$("out");o.innerHTML=h;$("shr").onclick=()=>shareCard(nm,"Sang "+AD[dom]+" "+AS[sec],sc,pct,dom,P[dom].split(". ")[0]+".",$("shr"));o.style.display="block";o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 $("go").onclick=async()=>{const b=$("go");try{await analyze()}catch(e){const o=$("out");o.style.display="block";o.innerHTML='<div class="card">Maaf, terjadi kesalahan saat membaca. Coba muat ulang halaman.</div>'}finally{b.disabled=false;b.classList.remove("busy");b.textContent="Baca diri saya"}};
 </script></body></html>
