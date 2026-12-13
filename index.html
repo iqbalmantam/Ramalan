@@ -76,6 +76,11 @@ input[aria-invalid=true]{border-color:var(--er)}
 .meta .note{margin:12px 0 14px;padding:10px 12px;border-left:3px solid var(--ac);background:color-mix(in srgb,var(--fg) 5%,transparent);font-size:17px}
 .src{margin:0}.src dt{font:600 12px Cinzel,Georgia,serif;letter-spacing:.14em;color:var(--ac);text-transform:uppercase;margin-top:14px}
 .src dd{margin:3px 0 0;font-size:16.5px;color:var(--mu);line-height:1.55}
+details.card>summary{position:relative;display:flex;align-items:center;min-height:44px;padding:4px 28px 4px 0;list-style:none;cursor:pointer}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--ac);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}
+details.card[open]>summary:after{transform:rotate(-135deg);margin-top:-2px}
+@media(prefers-reduced-motion:reduce){details.card>summary:after{transition:none}}
 .rv{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes grow{from{opacity:0;transform:scale(.05)}}
