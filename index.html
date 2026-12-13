@@ -81,6 +81,7 @@ details.card>summary::-webkit-details-marker{display:none}
 details.card>summary:after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--ac);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}
 details.card[open]>summary:after{transform:rotate(-135deg);margin-top:-2px}
 @media(prefers-reduced-motion:reduce){details.card>summary:after{transition:none}}
+.wm{margin:36px 0 0;padding-bottom:4px;text-align:center;font:500 12px Cinzel,Georgia,serif;letter-spacing:.2em;color:var(--mu);opacity:.85}
 .rv{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes grow{from{opacity:0;transform:scale(.05)}}
@@ -113,6 +114,7 @@ details{margin-top:8px}summary{color:var(--ac);font:500 13px Cinzel,Georgia,seri
 <p class="small" id="note">Foto hanya dikirim ke Claude untuk dibaca bila kamu menyetujui izinnya, dan tidak disimpan oleh halaman ini.</p>
 </div>
 <div id="out"></div>
+<footer class="wm">Developed by iqbalmantam</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
