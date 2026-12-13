@@ -188,7 +188,7 @@ if(fs.length>im.maxCount||fs.some(f=>f.size>im.maxInputBytes||(im.mediaTypes.len
 const q=`Kamu membantu aplikasi refleksi diri berbahasa Indonesia. Gambar yang dilampirkan berurutan: ${ord.join(", lalu ")}. Deskripsikan HANYA ciri bentuk yang tampak (geometri wajah, bentuk telapak, garis tangan). Jangan menebak identitas, usia, etnis, kesehatan, atau emosi. Jika gambar bukan wajah/telapak tangan atau terlalu buram, isi ok:false. Balas HANYA JSON: {"face":${ff?`{"ok":true|false,"shape":"oval|bulat|persegi|panjang|runcing","note":"satu kalimat deskripsi bentuk yang tampak"}`:"null"},"palm":${pf?`{"ok":true|false,"shape":"persegi-jari-pendek|persegi-jari-panjang|panjang-jari-pendek|panjang-jari-panjang","life":"panjang-dalam|tipis-pendek|bercabang|null","heart":"melengkung|lurus|berombak|null","note":"satu kalimat deskripsi garis yang tampak"}`:"null"}}`;
 return{data:await sm.json(q,{images:fs,modelTier:"quick"})};
 }catch(e){return{err:(e&&e.code==="not_granted")?"Izin pembacaan foto tidak diberikan, jadi bacaan memakai tanggal dan nama saja.":"Foto belum bisa dibaca saat ini, jadi bacaan memakai tanggal dan nama saja."}}}
-async function shareCard(nm,title,sc,pct,dom,line,btn){
+async function shareCard(nm,title,sc,pct,dom,line,btn,sec,low){
 const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
 try{await Promise.all(['700 80px Cinzel','500 30px Cinzel','500 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"'].map(f=>document.fonts.load(f)))}catch(e){}
 const GOLD="#d8b25a",FG="#eadfc8",MU="#a89a82",col={Kayu:"#5fa86a",Api:"#d9643a",Tanah:"#c9a04a",Logam:"#c8ccd4",Air:"#4f8fd6"};
@@ -200,15 +200,19 @@ if("letterSpacing"in x)x.letterSpacing="2px";x.fillStyle=GOLD;x.font='700 76px C
 const words=title.split(" "),lines=[];let cur="";words.forEach(w=>{const t=cur?cur+" "+w:w;if(x.measureText(t).width>W-200&&cur){lines.push(cur);cur=w}else cur=t});lines.push(cur);
 lines.forEach((l,i)=>x.fillText(l,W/2,300+i*92));
 if("letterSpacing"in x)x.letterSpacing="0px";
-const cx=W/2,cy=785,R=240,mx=Math.max(...ORD.map(e=>sc[e]))||1,pt=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+R*k*Math.cos(a),cy+R*k*Math.sin(a)]};
+const cx=W/2,cy=748,R=215,mx=Math.max(...ORD.map(e=>sc[e]))||1,pt=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+R*k*Math.cos(a),cy+R*k*Math.sin(a)]};
 x.strokeStyle=GOLD;x.lineWidth=1.5;[.34,.67,1].forEach(k=>{x.globalAlpha=.3;x.beginPath();ORD.forEach((_,i)=>{const[a,b]=pt(i,k);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.stroke()});
 ORD.forEach((_,i)=>{const[a,b]=pt(i,1);x.beginPath();x.moveTo(cx,cy);x.lineTo(a,b);x.stroke()});x.globalAlpha=1;
 x.beginPath();ORD.forEach((e,i)=>{const[a,b]=pt(i,.15+.85*sc[e]/mx);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.fillStyle="rgba(216,178,90,.22)";x.fill();x.strokeStyle=GOLD;x.lineWidth=4;x.lineJoin="round";x.stroke();
 ORD.forEach((e,i)=>{const[a,b]=pt(i,.15+.85*sc[e]/mx);x.beginPath();x.arc(a,b,11,0,7);x.fillStyle=col[e];x.fill();x.strokeStyle=GOLD;x.lineWidth=2;x.stroke();
 const[lx,ly]=pt(i,1.24);x.fillStyle=e===dom?GOLD:FG;x.font=(e===dom?'700':'500')+' 32px Cinzel,Georgia,serif';x.fillText(e,lx,ly);x.fillStyle=MU;x.font='500 30px "Cormorant Garamond",Georgia,serif';x.fillText(pct[e]+"%",lx,ly+34)});
-x.fillStyle=FG;x.font='italic 500 40px "Cormorant Garamond",Georgia,serif';const ws=line.split(" "),ls=[];let cl="";ws.forEach(w=>{const t=cl?cl+" "+w:w;if(x.measureText(t).width>W-220&&cl){ls.push(cl);cl=w}else cl=t});ls.push(cl);
-ls.slice(0,4).forEach((l,i)=>x.fillText(l,W/2,1125+i*52));
-x.fillStyle=MU;x.font='500 26px Cinzel,Georgia,serif';if("letterSpacing"in x)x.letterSpacing="3px";x.fillText("IQBALMANTAM.GITHUB.IO/RAMALAN",W/2,H-80);
+x.fillStyle=FG;let fs=40,ls;const wrap=()=>{x.font='italic 500 '+fs+'px "Cormorant Garamond",Georgia,serif';const ws=line.split(" "),r=[];let cl="";ws.forEach(w=>{const t=cl?cl+" "+w:w;if(x.measureText(t).width>W-220&&cl){r.push(cl);cl=w}else cl=t});r.push(cl);return r};
+ls=wrap();while(ls.length>2&&fs>30){fs-=2;ls=wrap()}
+ls.slice(0,2).forEach((l,i)=>x.fillText(l,W/2,1072+i*50));
+const py=1072+(Math.min(ls.length,2)-1)*50+62;
+x.fillStyle=GOLD;x.font='500 26px Cinzel,Georgia,serif';if("letterSpacing"in x)x.letterSpacing="4px";x.fillText(("PENDAMPING "+sec+"  ·  PALING TIPIS "+low).toUpperCase(),W/2,py);
+x.fillStyle=MU;x.font='500 24px Cinzel,Georgia,serif';x.globalAlpha=.8;x.fillText("DEVELOPED BY IQBALMANTAM",W/2,H-124);x.globalAlpha=1;
+x.font='500 26px Cinzel,Georgia,serif';if("letterSpacing"in x)x.letterSpacing="3px";x.fillText("IQBALMANTAM.GITHUB.IO/RAMALAN",W/2,H-80);
 const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob)return;
 const f=new File([blob],"pitutur-kartu-profil.png",{type:"image/png"});
 try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Pitutur — Cermin Diri"});return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -275,6 +279,6 @@ h+=`<details class="card meta"><summary>Sumber &amp; catatan metode</summary>
 <dt>Belum dihitung</dt><dd>Tradisi India (Brihat Parashara Hora Shastra, Samudrika Shastra) dan nakshatra.</dd>
 <dt>Sintesis Pitutur</dt><dd>Pemetaan tiap tradisi ke lima unsur, serta seluruh teks interpretasi mendalam (relasi, karier, uang, energi, tema tahun, rencana 30 hari), adalah sintesis tulisan Pitutur berdasarkan watak unsur, bukan kutipan kitab.</dd>
 </dl></details>`;
-const o=$("out");o.innerHTML=h;$("shr").onclick=()=>shareCard(nm,"Sang "+AD[dom]+" "+AS[sec],sc,pct,dom,P[dom].split(". ")[0]+".",$("shr"));o.style.display="block";o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+const o=$("out");o.innerHTML=h;$("shr").onclick=()=>shareCard(nm,"Sang "+AD[dom]+" "+AS[sec],sc,pct,dom,P[dom].split(". ")[0]+".",$("shr"),sec,low);o.style.display="block";o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 $("go").onclick=async()=>{const b=$("go");try{await analyze()}catch(e){const o=$("out");o.style.display="block";o.innerHTML='<div class="card">Maaf, terjadi kesalahan saat membaca. Coba muat ulang halaman.</div>'}finally{b.disabled=false;b.classList.remove("busy");b.textContent="Baca diri saya"}};
 </script></body></html>
