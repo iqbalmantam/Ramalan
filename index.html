@@ -212,8 +212,7 @@ ls=wrap();while(ls.length>2&&fs>30){fs-=2;ls=wrap()}
 ls.slice(0,2).forEach((l,i)=>x.fillText(l,W/2,1072+i*50));
 const py=1072+(Math.min(ls.length,2)-1)*50+62;
 x.fillStyle=GOLD;x.font='500 26px Cinzel,Georgia,serif';if("letterSpacing"in x)x.letterSpacing="4px";x.fillText(("PENDAMPING "+sec+"  ·  PALING TIPIS "+low).toUpperCase(),W/2,py);
-x.fillStyle=MU;x.font='500 24px Cinzel,Georgia,serif';x.globalAlpha=.8;x.fillText("DEVELOPED BY IQBALMANTAM",W/2,H-124);x.globalAlpha=1;
-x.font='500 26px Cinzel,Georgia,serif';if("letterSpacing"in x)x.letterSpacing="3px";x.fillText("IQBALMANTAM.GITHUB.IO/RAMALAN",W/2,H-80);
+x.fillStyle=MU;x.font='500 26px Cinzel,Georgia,serif';if("letterSpacing"in x)x.letterSpacing="3px";x.fillText("IQBALMANTAM.GITHUB.IO/RAMALAN",W/2,H-80);
 const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob)return;
 const f=new File([blob],"pitutur-kartu-profil.png",{type:"image/png"});
 try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Pitutur — Cermin Diri"});return}}catch(e){if(e&&e.name==="AbortError")return}
