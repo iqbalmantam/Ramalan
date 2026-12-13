@@ -62,6 +62,15 @@ input[aria-invalid=true]{border-color:var(--er)}
 .radar text{fill:var(--fg);font:500 9px Cinzel,Georgia,serif;letter-spacing:.04em}
 .radar text.pc{fill:var(--mu);font:500 8px "Cormorant Garamond",Georgia,serif}
 .radar .dom{font-weight:700}
+.trds{padding:6px 16px}
+.trd{margin:0;border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}.trd:last-of-type{border-bottom:0}
+.trd summary{display:flex;flex-direction:column;gap:2px;padding:12px 28px 12px 0;min-height:48px;cursor:pointer;position:relative;list-style:none;letter-spacing:0}
+.trd summary::-webkit-details-marker{display:none}
+.trd summary:after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--ac);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}
+.trd[open] summary:after{transform:rotate(-135deg);margin-top:-2px}
+.trd summary b{font:600 19px "Cormorant Garamond",Georgia,serif;color:var(--fg);letter-spacing:0}
+.trd .tx{padding:0 0 14px;font-size:18px}
+@media(prefers-reduced-motion:reduce){.trd summary:after{transition:none}}
 .rv{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes grow{from{opacity:0;transform:scale(.05)}}
@@ -185,6 +194,7 @@ if(fc)add(fc[0],1,"Wajah");if(pm)add(pm[0],1,"Telapak");
 const tot=Object.values(sc).reduce((a,b)=>a+b,0),rk=ORD.slice().sort((a,b)=>sc[b]-sc[a]),dom=rk[0],sec=rk[1],low=rk[4];
 const lv=p=>p>=35?"dominan":p>=22?"kuat":p>=12?"seimbang":"tipis",bars=ORD.map(e=>{const p=Math.round(sc[e]/tot*100);return `<div class="bar"><b>${e}</b><i><u style="width:${p}%"></u></i><span>${p}% · ${lv(p)}</span></div>`}).join("");
 const C=(tg,tt,tx)=>`<div class="card"><div class="tag">${tg}</div><h2>${tt}</h2><div>${tx}</div></div>`;
+const T=(tg,tt,tx)=>`<details class="trd"><summary><span class="tag">${tg}</span><b>${tt}</b></summary><div class="tx">${tx}</div></details>`;
 const nt=NT[neptu]||"tidak ada rujukan kuat pada sumber yang kami telusuri, jadi dibaca dari hari dan pasaran saja";
 const DS=(t,x,o)=>`<details class="card"${o?" open":""}><summary>${t}</summary><p>${x}</p></details>`;
 const i1=ORD.indexOf(dom),j1=ORD.indexOf(sec),sup=src.filter(x=>x[1]===dom).map(x=>x[0]),oth=src.filter(x=>x[1]!==dom).map(x=>`${x[0]} (${x[1]})`);
@@ -200,17 +210,18 @@ h+=DS("Sikap terhadap Uang",U[dom]+" Ini refleksi kecenderungan, bukan nasihat k
 h+=DS("Energi &amp; Keseimbangan",E[dom]+" Ini gaya hidup umum, bukan saran medis.");
 h+=DS("Tema Tahun Ini",`Day Master ${dmx} berjumpa tahun ${nby} yang berunsur ${nye}: ${yr}. Anggap ini tema untuk direnungkan, bukan prediksi.`);
 h+=DS("Rencana 30 Hari",`<b>Minggu 1, amati:</b> catat kapan energimu naik dan turun.<br><b>Minggu 2, seimbangkan ${low}:</b> ${EL[low][4]}.<br><b>Minggu 3, rawat ${dom}:</b> ${EL[dom][3]}.<br><b>Minggu 4, tetapkan:</b> pilih satu kebiasaan yang paling terasa manfaatnya dan pertahankan.`);
-h+=`<div class="orn">Rincian Tradisi</div>`;
-h+=C("Primbon Jawa",`${hari} ${pas}, neptu ${neptu}`,`Hari ${hari}${mg?" (hari berikutnya, karena lahir setelah magrib)":""}: ${HD[hi]}. Pasaran ${pas}: ${PD[pas][1]}. Neptu ${neptu} (${NH[hi]}+${NP[pi]}) dalam primbon dibaca: ${nt}. Wuku kelahiranmu ${wk}, dari siklus Pawukon 210 hari.`);
-h+=C("Shio China",`${an[0]} (${ce} ${pol})`,`Shio ${an[0]}: ${an[2]}. Tahun lunar ${cy}, unsur ${ce}, polaritas ${pol}.${exact?"":" Tahun dihitung perkiraan (4 Februari)."}`);
-h+=C("Bazi · Tiga Pilar (Di Tian Sui)",`Day Master ${dmx} ${dpol}`,`Pilar tahun ${STEM[ys]}-${BR[yb]}, bulan ${STEM[ms]}-${BR[mb]}, hari ${STEM[ds]}-${BR[db]}. Pilar hari adalah “diri”: dalam citra Di Tian Sui, ${dmx} ${dpol} seperti ${DMD[ds]}. Kekuatan: ${DMS[ds][0]}. Bayangan: ${DMS[ds][1]}. Komposisi enam karakter: ${ORD.map(e=>e+" "+bz[e]).join(", ")}. Pilar jam tidak dihitung karena jam lahir tidak ditanyakan; tanggal sekitar 4 Februari bisa bergeser sehari.`);
-h+=C("Tzolkin Maya",`${tn} ${tz[0]}`,`Hitungan suci 260 hari: tanda hari ${tz[0]}, ${tz[2]}. Unsur padanan kami: ${tz[1]}.`);
-h+=C("Zodiak Mesir Kuno",eg,`${ed[1]}. Unsur padanan kami: ${ed[0]}.`);
-h+=C("Numerologi Pythagoras",`Jalur hidup ${lp}${nn?`, nama ${nn}`:""}`,`Jalur hidup ${lp}: ${NM[lp][1]}.${nn?` Angka ekspresi namamu ${nn}: ${NM[nn][1]}.`:" Angka nama tidak dihitung karena nama tidak memuat huruf Latin."}`);
-if(fc||pm){let x=[];if(fc)x.push(fc[1]+(D.face.note?` (${esc(D.face.note)})`:""));if(pm)x.push(pm[1]+(D.palm.note?` (${esc(D.palm.note)})`:""));if(D.palm&&D.palm.ok){["life","heart"].forEach(k=>{if(LN[D.palm[k]])x.push(LN[D.palm[k]])})}h+=C("Wajah &amp; Garis Tangan","Dari fotomu",x.join(". ")+".")}
+h+=`<div class="orn">Rincian Tradisi</div><div class="card trds">`;
+h+=T("Primbon Jawa",`${hari} ${pas}, neptu ${neptu}`,`Hari ${hari}${mg?" (hari berikutnya, karena lahir setelah magrib)":""}: ${HD[hi]}. Pasaran ${pas}: ${PD[pas][1]}. Neptu ${neptu} (${NH[hi]}+${NP[pi]}) dalam primbon dibaca: ${nt}. Wuku kelahiranmu ${wk}, dari siklus Pawukon 210 hari.`);
+h+=T("Shio China",`${an[0]} (${ce} ${pol})`,`Shio ${an[0]}: ${an[2]}. Tahun lunar ${cy}, unsur ${ce}, polaritas ${pol}.${exact?"":" Tahun dihitung perkiraan (4 Februari)."}`);
+h+=T("Bazi · Tiga Pilar (Di Tian Sui)",`Day Master ${dmx} ${dpol}`,`Pilar tahun ${STEM[ys]}-${BR[yb]}, bulan ${STEM[ms]}-${BR[mb]}, hari ${STEM[ds]}-${BR[db]}. Pilar hari adalah “diri”: dalam citra Di Tian Sui, ${dmx} ${dpol} seperti ${DMD[ds]}. Kekuatan: ${DMS[ds][0]}. Bayangan: ${DMS[ds][1]}. Komposisi enam karakter: ${ORD.map(e=>e+" "+bz[e]).join(", ")}. Pilar jam tidak dihitung karena jam lahir tidak ditanyakan; tanggal sekitar 4 Februari bisa bergeser sehari.`);
+h+=T("Tzolkin Maya",`${tn} ${tz[0]}`,`Hitungan suci 260 hari: tanda hari ${tz[0]}, ${tz[2]}. Unsur padanan kami: ${tz[1]}.`);
+h+=T("Zodiak Mesir Kuno",eg,`${ed[1]}. Unsur padanan kami: ${ed[0]}.`);
+h+=T("Numerologi Pythagoras",`Jalur hidup ${lp}${nn?`, nama ${nn}`:""}`,`Jalur hidup ${lp}: ${NM[lp][1]}.${nn?` Angka ekspresi namamu ${nn}: ${NM[nn][1]}.`:" Angka nama tidak dihitung karena nama tidak memuat huruf Latin."}`);
+if(fc||pm){let x=[];if(fc)x.push(fc[1]+(D.face.note?` (${esc(D.face.note)})`:""));if(pm)x.push(pm[1]+(D.palm.note?` (${esc(D.palm.note)})`:""));if(D.palm&&D.palm.ok){["life","heart"].forEach(k=>{if(LN[D.palm[k]])x.push(LN[D.palm[k]])})}h+=T("Wajah &amp; Garis Tangan","Dari fotomu",x.join(". ")+".")}
 else if(ph.err)h+=`<p class="small">${esc(ph.err)}</p>`;
 else if(ph.data)h+=`<p class="small">Foto belum cukup jelas untuk dibaca. Coba cahaya lebih terang dan posisi menghadap depan.</p>`;
 
+h+=`</div>`;
 h+=`<details class="card"><summary>Sumber &amp; catatan metode</summary><p class="small"><b>Weton &amp; Pawukon:</b> hari dan pasaran dihitung dari jangkar 17 Agustus 1945 (Jumat Legi). Nilai neptu hari dan pasaran serta watak neptu 7–18 mengacu pada ulasan primbon di media (watak per neptu berasal dari satu rangkuman yang mengutip Kitab Primbon Jawa; sumber lain kadang berbeda, misalnya neptu 7). Watak hari dan pasaran mengacu pada Kitab Primbon Jawa Serbaguna (R. Gunasasmita) dan Primbon Pawukon Bayi Lahir. Wuku dihitung dari siklus 210 hari dan diperiksa pada dua tanggal pembanding. Pergantian hari Jawa dimulai saat magrib; sebagian keluarga memakai weton hari berikutnya untuk kelahiran setelah magrib. Kitab rujukan: Primbon Betaljemur Adammakna, Serat Centhini, Primbon Bekti Jamal Adammakna.</p><p class="small"><b>Bazi:</b> pilar hari diperiksa terhadap kalender Tionghoa pada beberapa tanggal; pilar bulan memakai posisi Matahari (batas bulan tiap 30° dari 315°) dan pilar tahun berganti pada Lichun. Citra sepuluh batang mengikuti tradisi Di Tian Sui lewat ulasan modern, termasuk kebutuhan dan hal yang tidak disukai tiap batang. Shio memakai tahun lunar dari kalender peramban.</p><p class="small"><b>Zodiak Mesir:</b> 28 rentang tanggal cocok dengan sumber yang kami periksa. Asal-usul sistem ini diperdebatkan; versi populer yang dipakai kini kemungkinan rekonstruksi modern. <b>Tzolkin:</b> korelasi GMT (JDN 584283 = 4 Ahau), nama hari dan arti dasarnya dari sumber umum; tafsir watak per tanda adalah sintesis kami. <b>Numerologi:</b> metode Pythagoras dengan angka master 11, 22, 33. Tradisi India (Brihat Parashara Hora Shastra, Samudrika Shastra) dan nakshatra belum dihitung. Pemetaan tiap tradisi ke lima unsur, serta seluruh teks interpretasi mendalam (relasi, karier, uang, energi, tema tahun, rencana 30 hari), adalah sintesis tulisan Pitutur berdasarkan watak unsur, bukan kutipan kitab.</p><p class="small">Penelitian tidak menemukan bukti bahwa membaca wajah atau garis tangan meramalkan watak atau nasib; rasa “kena” sering berasal dari efek Barnum, yaitu pernyataan umum yang terasa pribadi. Karena itu foto hanya diberi bobot kecil, dan seluruh hasil patut dipakai sebagai bahan refleksi, bukan diagnosis atau ramalan.</p></details>`;
 const o=$("out");o.innerHTML=h;o.style.display="block";o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 $("go").onclick=async()=>{const b=$("go");try{await analyze()}catch(e){const o=$("out");o.style.display="block";o.innerHTML='<div class="card">Maaf, terjadi kesalahan saat membaca. Coba muat ulang halaman.</div>'}finally{b.disabled=false;b.classList.remove("busy");b.textContent="Baca diri saya"}};
